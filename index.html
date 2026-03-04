@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Annuaire des Entreprises - Congo</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.2/papaparse.min.js"></script>
+</head>
+<body>
+
+    <header>
+        <h1>Répertoire des Entreprises du Congo</h1>
+        <div class="search-container">
+            <input type="text" id="nameSearch" placeholder="Rechercher par nom ou raison sociale...">
+            
+            <select id="sectorFilter">
+                <option value="">Tous les secteurs</option>
+                <option value="Primaire">Primaire</option>
+                <option value="Secondaire">Secondaire</option>
+                <option value="Tertiaire">Tertiaire</option>
+            </select>
+
+            <select id="deptFilter">
+                <option value="">Tous les départements</option>
+                <option value="BRAZZAVILLE">Brazzaville</option>
+                <option value="NIARI">Niari</option>
+                <option value="POOL">Pool</option>
+            </select>
+
+            <select id="genreFilter"><option value="">Tous les genres</option></select>
+            <select id="natioFilter"><option value="">Toutes les nationalités</option></select>
+            <select id="brancheFilter"><option value="">Toutes les branches</option></select>
+            <select id="formJFilter"><option value="">Toutes les formes J.</option></select>
+
+        </div>
+    </header>
+
+    <main>
+        <div id="loading">Chargement des données...</div>
+        <table id="companyTable">
+            <thead>
+                <tr>
+                    <th>Raison Sociale</th>
+                    <th>Secteur</th>
+                    <th>Activité</th>
+                    <th>Localité</th>
+                    <th>Contact</th>
+                </tr>
+            </thead>
+            <tbody id="tableBody">
+                </tbody>
+        </table>
+    </main>
+
+    <div class="pagination">
+        <button id="prevBtn" onclick="changePage(-1)">Précédent</button>
+        <span id="pageIndicator">Page 1</span>
+        <button id="nextBtn" onclick="changePage(1)">Suivant</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
